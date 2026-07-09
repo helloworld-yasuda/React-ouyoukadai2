@@ -3,14 +3,13 @@ import type { Task } from "./types";
 
 type Props = {
   title: string;
-  count: number;
+  count?: number;
   isbtn?: boolean;
   list: Task[];
-  onAdd?: () => void;
-  onDelate: (count: number) => void;
-  onTextChange: (id: number, text: string) => void;
-  onMoveright: (id: number) => void;
-  onMoveLeft: (id: number) => void;
+  tasks: Task[];
+  setTasks: React.Dispatch<React.SetStateAction<Task[]>>;
+  nextId: number;
+  setNextId: React.Dispatch<React.SetStateAction<number>>;
 };
 
 const Lane = ({
@@ -18,12 +17,22 @@ const Lane = ({
   count,
   isbtn,
   list,
-  onAdd,
-  onDelate,
-  onTextChange,
-  onMoveright,
-  onMoveLeft,
+  tasks,
+  setTasks,
+  nextId,
+  setNextId,
 }: Props) => {
+  const addTodo = () => {
+    const newTodo: Task = {
+      id: nextId,
+      text: `やること${nextId}`,
+      status: "todo",
+    };
+
+    setTasks([...tasks, newTodo]);
+    setNextId(nextId + 1);
+  };
+
   return (
     <div className="processContainer">
       <h3 className="titleName">
@@ -31,17 +40,10 @@ const Lane = ({
       </h3>
       <div className="TodoList">
         {list.map((task) => (
-          <Card
-            key={task.id}
-            task={task}
-            onDelate={onDelate}
-            onTextChange={onTextChange}
-            onMoveRight={onMoveright}
-            onMoveLeft={onMoveLeft}
-          />
+          <Card key={task.id} task={task} tasks={tasks} setTasks={setTasks} />
         ))}
         {isbtn && (
-          <button className="addBtn" onClick={onAdd}>
+          <button className="addBtn" onClick={addTodo}>
             +
           </button>
         )}

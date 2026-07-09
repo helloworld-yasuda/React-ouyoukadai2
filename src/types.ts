@@ -1,7 +1,7 @@
 export type Status = "todo" | "progress" | "done";
 
 export type Task = {
-  id: number;
+  id?: number;
   text: string;
   status: Status;
 };

@@ -7,76 +7,9 @@ function App() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [nextId, setNextId] = useState(1);
 
-  // カードを追加する関数
-  const addTodo = () => {
-    const newTodo: Task = {
-      id: nextId,
-      text: `やること${nextId}`,
-      status: "todo",
-    };
-
-    setTasks([...tasks, newTodo]);
-    setNextId(nextId + 1);
-  };
-
-  // カードを削除する関数
-  const delateCard = (id: number) => {
-    setTasks(tasks.filter((task) => task.id !== id));
-  };
-
-  const updateTaskText = (id: number, text: string) => {
-    setTasks(tasks.map((task) => (task.id === id ? { ...task, text } : task)));
-  };
-
   const todoList = tasks.filter((task) => task.status === "todo");
   const inProgressList = tasks.filter((task) => task.status === "progress");
   const doneList = tasks.filter((task) => task.status === "done");
-
-  const moveRight = (id: number) => {
-    setTasks(
-      tasks.map((task) => {
-        if (task.id !== id) {
-          return task;
-        }
-        if (task.status === "todo") {
-          return {
-            ...task,
-            status: "progress",
-          };
-        }
-        if (task.status === "progress") {
-          return {
-            ...task,
-            status: "done",
-          };
-        }
-        return task;
-      }),
-    );
-  };
-
-  const moveLeft = (id: number) => {
-    setTasks(
-      tasks.map((task) => {
-        if (task.id !== id) {
-          return task;
-        }
-        if (task.status === "progress") {
-          return {
-            ...task,
-            status: "todo",
-          };
-        }
-        if (task.status === "done") {
-          return {
-            ...task,
-            status: "progress",
-          };
-        }
-        return task;
-      }),
-    );
-  };
 
   return (
     <div className="layout">
@@ -87,29 +20,28 @@ function App() {
           count={todoList.length}
           isbtn={true}
           list={todoList}
-          onAdd={addTodo}
-          onDelate={delateCard}
-          onTextChange={updateTaskText}
-          onMoveright={moveRight}
-          onMoveLeft={moveLeft}
+          tasks={tasks}
+          setTasks={setTasks}
+          nextId={nextId}
+          setNextId={setNextId}
         />
         <Lane
-          title={"In Progress"}
+          title="In Progress"
           count={inProgressList.length}
           list={inProgressList}
-          onDelate={delateCard}
-          onTextChange={updateTaskText}
-          onMoveright={moveRight}
-          onMoveLeft={moveLeft}
+          tasks={tasks}
+          setTasks={setTasks}
+          nextId={nextId}
+          setNextId={setNextId}
         />
         <Lane
-          title={"Done"}
+          title="Done"
           count={doneList.length}
           list={doneList}
-          onDelate={delateCard}
-          onTextChange={updateTaskText}
-          onMoveright={moveRight}
-          onMoveLeft={moveLeft}
+          tasks={tasks}
+          setTasks={setTasks}
+          nextId={nextId}
+          setNextId={setNextId}
         />
       </div>
     </div>
