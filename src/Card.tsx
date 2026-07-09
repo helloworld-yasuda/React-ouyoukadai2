@@ -1,5 +1,5 @@
 import type { Task } from "./types";
-type Cardprops = {
+type Props = {
   task: Task;
   onDelate: (id: number) => void;
   onTextChange: (id: number, text: string) => void;
@@ -13,7 +13,7 @@ const Card = ({
   onTextChange,
   onMoveRight,
   onMoveLeft,
-}: Cardprops) => {
+}: Props) => {
   return (
     <div className="cardContainer">
       <button className="delateBtn" onClick={() => onDelate(task.id)}>

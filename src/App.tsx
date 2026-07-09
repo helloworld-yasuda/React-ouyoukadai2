@@ -83,7 +83,7 @@ function App() {
       <h1>TODO List</h1>
       <div className="TodoContainer">
         <Lane
-          title={"Todo"}
+          title="Todo"
           count={todoList.length}
           isbtn={true}
           list={todoList}

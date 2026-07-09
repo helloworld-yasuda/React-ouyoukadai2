@@ -1,7 +1,7 @@
 import Card from "./Card";
 import type { Task } from "./types";
 
-type Laneprops = {
+type Props = {
   title: string;
   count: number;
   isbtn?: boolean;
@@ -23,7 +23,7 @@ const Lane = ({
   onTextChange,
   onMoveright,
   onMoveLeft,
-}: Laneprops) => {
+}: Props) => {
   return (
     <div className="processContainer">
       <h3 className="titleName">
