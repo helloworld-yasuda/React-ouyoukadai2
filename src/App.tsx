@@ -20,7 +20,7 @@ function App() {
   };
 
   // カードを削除する関数
-  const cancelTodo = (id: number) => {
+  const delateCard = (id: number) => {
     setTasks(tasks.filter((task) => task.id !== id));
   };
 
@@ -88,7 +88,7 @@ function App() {
           isbtn={true}
           list={todoList}
           onAdd={addTodo}
-          onDelate={cancelTodo}
+          onDelate={delateCard}
           onTextChange={updateTaskText}
           onMoveright={moveRight}
           onMoveLeft={moveLeft}
@@ -97,7 +97,7 @@ function App() {
           title={"In Progress"}
           count={inProgressList.length}
           list={inProgressList}
-          onDelate={cancelTodo}
+          onDelate={delateCard}
           onTextChange={updateTaskText}
           onMoveright={moveRight}
           onMoveLeft={moveLeft}
@@ -106,7 +106,7 @@ function App() {
           title={"Done"}
           count={doneList.length}
           list={doneList}
-          onDelate={cancelTodo}
+          onDelate={delateCard}
           onTextChange={updateTaskText}
           onMoveright={moveRight}
           onMoveLeft={moveLeft}

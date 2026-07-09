@@ -16,7 +16,7 @@ const Card = ({
 }: Cardprops) => {
   return (
     <div className="cardContainer">
-      <button className="cancelBtn" onClick={() => onDelate(task.id)}>
+      <button className="delateBtn" onClick={() => onDelate(task.id)}>
         ✖️
       </button>
       <input
