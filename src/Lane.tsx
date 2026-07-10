@@ -4,7 +4,7 @@ import type { Task } from "./types";
 type Props = {
   title: string;
   count?: number;
-  isbtn?: boolean;
+  isBtn?: boolean;
   list: Task[];
   tasks: Task[];
   setTasks: React.Dispatch<React.SetStateAction<Task[]>>;
@@ -15,7 +15,7 @@ type Props = {
 const Lane = ({
   title,
   count,
-  isbtn,
+  isBtn,
   list,
   tasks,
   setTasks,
@@ -42,7 +42,7 @@ const Lane = ({
         {list.map((task) => (
           <Card key={task.id} task={task} tasks={tasks} setTasks={setTasks} />
         ))}
-        {isbtn && (
+        {isBtn && (
           <button className="addBtn" onClick={addTodo}>
             +
           </button>

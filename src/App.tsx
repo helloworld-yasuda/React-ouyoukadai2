@@ -18,7 +18,7 @@ function App() {
         <Lane
           title="Todo"
           count={todoList.length}
-          isbtn={true}
+          isBtn={true}
           list={todoList}
           tasks={tasks}
           setTasks={setTasks}
